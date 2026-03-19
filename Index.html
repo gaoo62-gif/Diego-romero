@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Servicios Jurídicos - Marín Ortega Consultores Jurídicos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #2a3f6a;
+            --gold: #c9a84c;
+            --gold-light: #e0c97a;
+            --cream: #faf8f2;
+            --gray: #6b7280;
+            --light-gray: #f1f3f5;
+            --text: #2d3748;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 50px 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .logo-section { text-align: center; }
+        .logo-section h1 {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            font-weight: 400;
+            font-size: 38px;
+            color: #ffffff;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            line-height: 1.05;
+        }
+        .logo-section h1 span {
+            display: block;
+            font-weight: 400;
+            font-size: 36px;
+            letter-spacing: 8px;
+        }
+        .logo-section .tagline {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 9px;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .header-info {
+            text-align: right;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        .header-info a { color: var(--gold-light); text-decoration: none; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 60px; }
+
+        .meta-section { padding: 40px 0 10px; }
+        .date { font-size: 13px; color: var(--gray); font-weight: 500; letter-spacing: 1px; }
+        .addressee { margin-top: 25px; }
+        .addressee p { font-size: 14px; line-height: 1.6; }
+        .addressee .name { font-weight: 700; color: var(--navy); font-size: 15px; }
+
+        .subject {
+            margin: 30px 0;
+            padding: 18px 25px;
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+        }
+        .subject p { font-size: 13px; color: var(--navy); }
+        .subject strong { font-weight: 700; }
+
+        .greeting { font-size: 14px; margin-bottom: 20px; color: var(--text); }
+        .intro { font-size: 14px; margin-bottom: 35px; text-align: justify; }
+
+        .section { margin-bottom: 35px; }
+        .section-header { display: flex; align-items: center; margin-bottom: 18px; }
+        .section-number {
+            background: var(--navy); color: #fff;
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 700; margin-right: 14px; flex-shrink: 0;
+        }
+        .section-title {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 16px; font-weight: 700; color: var(--navy);
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        .section-body { font-size: 14px; text-align: justify; }
+        .section-body p { margin-bottom: 14px; }
+
+        .subsection {
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 2px solid var(--gold-light);
+        }
+        .subsection-title { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 10px; }
+        .subsection p { margin-bottom: 12px; }
+
+        .team-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .team-table thead { background: var(--navy); color: #fff; }
+        .team-table th {
+            padding: 12px 20px; text-align: left;
+            font-weight: 600; letter-spacing: 1px; font-size: 12px; text-transform: uppercase;
+        }
+        .team-table td { padding: 12px 20px; border-bottom: 1px solid #e5e7eb; }
+        .team-table tbody tr:nth-child(even) { background: var(--light-gray); }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border-radius: 10px;
+            padding: 35px 40px;
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+        .highlight-box .label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 3px;
+            color: var(--gold); font-weight: 600; margin-bottom: 12px;
+        }
+        .highlight-box .amount {
+            font-size: 32px; font-weight: 800; color: #ffffff; letter-spacing: 1px;
+        }
+        .highlight-box .amount-note {
+            font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 10px; font-weight: 400;
+        }
+
+        .dual-options { display: flex; gap: 20px; margin: 25px 0; }
+        .dual-options .highlight-box { flex: 1; margin: 0; padding: 30px 25px; }
+        .dual-options .highlight-box .amount { font-size: 26px; }
+
+        .option-tag {
+            display: inline-block;
+            font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            padding: 4px 12px; border-radius: 20px; margin-bottom: 15px;
+        }
+        .option-tag.recommended { background: var(--gold); color: var(--navy); }
+        .option-tag.alternative { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+
+        .recommendation-box {
+            margin: 25px 0;
+            padding: 20px 25px;
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+            font-size: 13px;
+        }
+        .recommendation-box strong { color: var(--navy); }
+
+        .disclaimer-box {
+            margin: 25px 0;
+            padding: 18px 25px;
+            background: var(--light-gray);
+            border-left: 4px solid var(--gray);
+            border-radius: 0 6px 6px 0;
+            font-size: 13px;
+            color: var(--gray);
+        }
+        .disclaimer-box strong { color: var(--navy); }
+
+        .doc-list-section {
+            margin: 20px 0;
+            padding: 25px 30px;
+            background: var(--cream);
+            border-radius: 8px;
+            border: 1px solid #e8e4da;
+        }
+        .doc-list-title {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 12px; font-weight: 700; color: var(--navy);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 16px; padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+        .doc-item {
+            display: flex; align-items: flex-start;
+            margin-bottom: 12px; font-size: 13px;
+        }
+        .doc-number {
+            background: var(--navy); color: #fff;
+            min-width: 24px; height: 24px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 700;
+            margin-right: 12px; margin-top: 2px; flex-shrink: 0;
+        }
+        .doc-text { flex: 1; }
+        .doc-text strong { color: var(--navy); }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            margin: 40px 0;
+        }
+
+        .signature-section { margin: 50px 0 40px; }
+        .signature-block { display: flex; justify-content: space-around; gap: 60px; }
+        .signer { text-align: center; flex: 1; }
+        .signer .line { width: 200px; height: 1px; background: var(--navy); margin: 0 auto 10px; }
+        .signer-name { font-weight: 700; color: var(--navy); font-size: 14px; }
+        .signer-role { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+        .footer { background: var(--navy); padding: 20px 60px; margin-top: 30px; }
+        .footer-content {
+            max-width: 900px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            color: rgba(255,255,255,0.6); font-size: 12px;
+        }
+        .footer-content a { color: var(--gold-light); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .header { padding: 30px 20px 25px; }
+            .header-content { flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+            .header-info { text-align: center; }
+            .container { padding: 0 20px; }
+            .highlight-box { padding: 25px 20px; }
+            .highlight-box .amount { font-size: 24px; }
+            .dual-options { flex-direction: column; }
+            .dual-options .highlight-box .amount { font-size: 22px; }
+            .signature-block { flex-direction: column; gap: 30px; }
+            .footer { padding: 20px; }
+            .footer-content { flex-direction: column; text-align: center; gap: 8px; }
+            .logo-section h1 { font-size: 30px; }
+            .logo-section h1 span { font-size: 28px; }
+            .doc-list-section { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>MARÍN <span>ORTEGA</span></h1>
+                <p class="tagline">Consultores Jurídicos</p>
+            </div>
+            <div class="header-info">
+                <p>Calle 98 #22-64, Oficina 512</p>
+                <p>Bogotá D.C., Colombia</p>
+                <p><a href="https://marinortega.com">marinortega.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="meta-section">
+            <p class="date">Bogotá D.C., 18 de marzo de 2026</p>
+            <div class="addressee">
+                <p>Señor</p>
+                <p class="name">Diego Romero</p>
+                <p>Ciudad.</p>
+            </div>
+        </div>
+
+        <div class="subject">
+            <p><strong>Asunto:</strong> Propuesta de servicios jurídicos — Protección de derechos de participación en el Fideicomiso Proyecto OWN 96.</p>
+        </div>
+
+        <p class="greeting">Estimado Diego:</p>
+
+        <p class="intro">
+            Luego de la revisión integral de la documentación que nos fue remitida en relación con su participación en el proyecto inmobiliario OWN 96, estructurado a través de un fideicomiso de administración y pagos con Fiduciaria Central S.A., y habiendo analizado la situación jurídica actual de sus derechos fiduciarios, nos permitimos presentarle la siguiente propuesta de servicios profesionales. La propuesta contempla dos alternativas de estructuración según el alcance de protección que usted decida adoptar, junto con nuestra recomendación sobre cuál de ellas consideramos más adecuada para la protección integral de sus intereses.
+        </p>
+
+        <!-- I. DECLARACIONES GENERALES -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">I</div>
+                <div class="section-title">Declaraciones Generales</div>
+            </div>
+            <div class="section-body">
+                <p>Por medio de la presente propuesta confirmamos el interés y la intención de Marín Ortega Consultores Jurídicos S.A.S. (en adelante "MO" o la "Firma") en prestar sus servicios y en llevar a cabo las actividades que usted busca sean ejecutadas.</p>
+                <p>Igualmente, por medio de la presente, confirmamos que MO <em>(i)</em> no tiene conflicto de intereses con relación a los servicios que serían ejecutados y que están descritos en la presente propuesta de servicios, <em>(ii)</em> se compromete a mantener esta propuesta y su contenido bajo estricta confidencialidad, y <em>(iii)</em> cuenta con la experiencia y las capacidades para prestar los servicios solicitados.</p>
+            </div>
+        </div>
+
+        <!-- II. ALCANCE DE LOS SERVICIOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">II</div>
+                <div class="section-title">Alcance de los Servicios</div>
+            </div>
+            <div class="section-body">
+                <p>Los servicios profesionales objeto de la presente propuesta tienen como finalidad documentar, formalizar y proteger la participación real de Diego Romero en el proyecto inmobiliario OWN 96, la cual se materializó originalmente a través de la titularidad de derechos fiduciarios por parte de 2CAPITAL S.A.S. en el fideicomiso constituido ante Fiduciaria Central S.A., y que fue cedida a DYKTIO S.A.S. mediante documento de cesión de posición contractual del 26 de noviembre de 2024. El alcance de los servicios se circunscribe a la proyección de los instrumentos contractuales que se describen a continuación. Nuestra Firma presenta dos alternativas de estructuración, cada una con un alcance diferenciado:</p>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.1. Alternativa A — Cesión del 100% de los Derechos Fiduciarios de DYKTIO S.A.S. (Recomendada)</p>
+                    <p>Bajo este esquema, MO proyectará dos instrumentos contractuales complementarios. El primero será un contrato privado de reconocimiento de obligación y compromiso de cesión de derechos fiduciarios, mediante el cual DYKTIO S.A.S. se obliga a ceder la totalidad de su participación como Fideicomitente Desarrollador en el Fideicomiso Proyecto OWN 96 (equivalente al 24.5% del patrimonio autónomo) a favor de la sociedad o persona que designe Diego Romero. Este instrumento documentará los antecedentes del negocio, el reconocimiento expreso de que la cesión de noviembre de 2024 obedeció a la necesidad de simplificar la estructura frente a los inversionistas extranjeros, y la obligación irrevocable de restituir la totalidad de los derechos fiduciarios, con las cláusulas de protección, plazos y consecuencias por incumplimiento que resulten pertinentes.</p>
+                    <p>El segundo instrumento será un contrato de cuentas en participación, regulado por los artículos 507 a 514 del Código de Comercio, entre Diego Romero (o su sociedad) y Gonzalo Delgadillo Toro (o DYKTIO S.A.S.), cuyo objeto será regular la distribución real de las utilidades, rendimientos y demás beneficios derivados del proyecto. Este contrato es necesario en la medida en que, al cederse el 100% de los derechos fiduciarios a Diego, debe existir un instrumento que reconozca y regule la participación económica que corresponde a Gonzalo sobre el porcentaje que exceda la participación original de Diego.</p>
+                    <p>Esta alternativa ofrece el mayor nivel de protección para Diego, dado que saca la totalidad de los derechos fiduciarios del ámbito patrimonial de DYKTIO S.A.S. y, por extensión, del alcance de eventuales medidas cautelares derivadas del proceso de familia de Gonzalo Delgadillo. Adicionalmente, Diego asumiría la posición de Fideicomitente Desarrollador con todas las prerrogativas que ello implica frente a la Fiduciaria y frente a los demás fideicomitentes.</p>
+                </div>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.2. Alternativa B — Cesión del 40% Original de Diego</p>
+                    <p>Bajo este esquema, MO proyectará un contrato privado de reconocimiento de obligación y compromiso de cesión de derechos fiduciarios, mediante el cual DYKTIO S.A.S. se obliga a ceder la porción equivalente al 40% de la participación original de Diego en la posición de Fideicomitente Desarrollador (que en términos del fideicomiso actual representaría aproximadamente el 9.8% del total del patrimonio autónomo), restituyendo exclusivamente lo que le correspondía antes de la cesión de noviembre de 2024.</p>
+                    <p>Esta alternativa es más directa y conservadora. La narrativa frente a terceros es más sencilla: Diego tenía un 40% que cedió temporalmente y ahora lo recupera. No requiere la proyección de un contrato de cuentas en participación adicional. Sin embargo, bajo este esquema el 60% restante permanece en cabeza de DYKTIO S.A.S. y, por tanto, queda sujeto a las vicisitudes del proceso de familia de Gonzalo Delgadillo, lo que podría tener implicaciones en la administración del proyecto y en la toma de decisiones conjuntas ante la Fiduciaria a futuro.</p>
+                </div>
+
+                <div class="recommendation-box">
+                    <strong>Recomendación de la Firma:</strong> MO recomienda adoptar la Alternativa A (cesión del 100%) como la opción más adecuada para la protección integral de los intereses de Diego Romero. La razón principal es que bajo este esquema la totalidad de los derechos fiduciarios del proyecto quedan fuera del ámbito patrimonial de DYKTIO S.A.S. y, en consecuencia, fuera del alcance de eventuales medidas cautelares que pudieran decretarse en el marco del proceso de familia de Gonzalo Delgadillo. En la Alternativa B, si bien el 40% de Diego queda protegido, el 60% restante continúa expuesto, lo que genera un riesgo concreto de que un embargo sobre las acciones o los activos de DYKTIO termine afectando la operación del proyecto en su conjunto, con consecuencias directas e indirectas para todos los partícipes, incluyendo a Diego. El contrato de cuentas en participación que acompaña la Alternativa A permite regular de manera ordenada y confidencial la distribución económica real entre las partes, sin que ello suponga una exposición patrimonial adicional.
+                </div>
+
+                <p>El alcance de los servicios en ambas alternativas se circunscribe exclusivamente a la proyección de los instrumentos contractuales descritos. En el evento de que el Cliente requiera acompañamiento jurídico en trámites adicionales, tales como gestiones ante la Fiduciaria, obtención de autorizaciones de terceros fideicomitentes, o cualquier otra actuación complementaria, estos servicios serán objeto de una cotización independiente, previa consulta y aprobación del Cliente.</p>
+            </div>
+        </div>
+
+        <!-- III. INFORMACIÓN Y DOCUMENTACIÓN REQUERIDA -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">III</div>
+                <div class="section-title">Información y Documentación Requerida</div>
+            </div>
+            <div class="section-body">
+                <p>Para la adecuada elaboración de los instrumentos contractuales, solicitamos al Cliente que nos haga llegar la siguiente documentación e información:</p>
+
+                <div class="doc-list-section">
+                    <div class="doc-list-title">Documentación Solicitada</div>
+
+                    <div class="doc-item">
+                        <div class="doc-number">1</div>
+                        <div class="doc-text"><strong>Estatutos sociales de DYKTIO S.A.S.</strong> y certificado de existencia y representación legal vigente.</div>
+                    </div>
+
+                    <div class="doc-item">
+                        <div class="doc-number">2</div>
+                        <div class="doc-text"><strong>Estatutos sociales de 2CAPITAL S.A.S.</strong> y certificado de existencia y representación legal, si la sociedad se encuentra vigente.</div>
+                    </div>
+
+                    <div class="doc-item">
+                        <div class="doc-number">3</div>
+                        <div class="doc-text"><strong>Información sobre la sociedad o vehículo jurídico</strong> a través del cual Diego Romero desearía recibir la cesión de los derechos fiduciarios, incluyendo estatutos y certificado de existencia si se trata de una sociedad ya constituida.</div>
+                    </div>
+
+                    <div class="doc-item">
+                        <div class="doc-number">4</div>
+                        <div class="doc-text"><strong>Registros de transacciones entre 2CAPITAL S.A.S. y DYKTIO S.A.S.</strong> realizadas durante el período comprendido entre enero de 2024 y enero de 2025, incluyendo transferencias, pagos, cesiones, facturación, o cualquier operación comercial o financiera entre ambas sociedades durante dicho período.</div>
+                    </div>
+
+                    <div class="doc-item">
+                        <div class="doc-number">5</div>
+                        <div class="doc-text"><strong>Cualquier otra documentación o información</strong> que el Cliente considere relevante sobre las sociedades involucradas, la relación entre las partes, o el desarrollo del proyecto OWN 96.</div>
+                    </div>
+                </div>
+
+                <p>Adicionalmente, durante el proceso de elaboración de los contratos, MO podrá solicitar al Cliente información complementaria que resulte necesaria para la adecuada estructuración de los instrumentos.</p>
+            </div>
+        </div>
+
+        <!-- IV. EQUIPO DE TRABAJO -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">IV</div>
+                <div class="section-title">Equipo de Trabajo</div>
+            </div>
+            <div class="section-body">
+                <p>El equipo de abogados estará conformado, principalmente, por las siguientes personas, las cuales serán dirigidas y coordinadas por los socios directores de la Firma:</p>
+
+                <table class="team-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cargo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nicolás Marín Muñoz</td>
+                            <td>Socio Director</td>
+                        </tr>
+                        <tr>
+                            <td>Germán Andrés Ortega Ochoa</td>
+                            <td>Socio Director</td>
+                        </tr>
+                        <tr>
+                            <td>Juan Esteban Flechas</td>
+                            <td>Asociado</td>
+                        </tr>
+                        <tr>
+                            <td>Dayana López</td>
+                            <td>Asociada</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- V. PROPUESTA ECONÓMICA -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">V</div>
+                <div class="section-title">Propuesta Económica</div>
+            </div>
+            <div class="section-body">
+                <p>El valor de los honorarios de Marín Ortega Consultores Jurídicos por los servicios profesionales descritos en la presente propuesta será el siguiente, según la alternativa seleccionada por el Cliente:</p>
+
+                <div class="dual-options">
+                    <div class="highlight-box">
+                        <span class="option-tag recommended">Recomendada</span>
+                        <div class="label">Alternativa A — Cesión 100%</div>
+                        <div class="amount">$5.500.000 COP</div>
+                        <div class="amount-note">Cinco millones quinientos mil pesos — IVA no incluido.</div>
+                    </div>
+                    <div class="highlight-box">
+                        <span class="option-tag alternative">Alternativa</span>
+                        <div class="label">Alternativa B — Cesión 40%</div>
+                        <div class="amount">$3.000.000 COP</div>
+                        <div class="amount-note">Tres millones de pesos — IVA no incluido.</div>
+                    </div>
+                </div>
+
+                <p>La Alternativa A comprende la proyección del contrato de reconocimiento de obligación y compromiso de cesión de derechos fiduciarios por el 100% de la participación de DYKTIO S.A.S. como Fideicomitente Desarrollador, y la proyección del contrato de cuentas en participación para la regulación interna de la distribución de utilidades entre las partes.</p>
+
+                <p>La Alternativa B comprende la proyección del contrato de reconocimiento de obligación y compromiso de cesión de derechos fiduciarios por el 40% correspondiente a la participación original de Diego Romero.</p>
+
+                <p>En ambas alternativas, los honorarios serán pagaderos en dos contados iguales: <em>(i)</em> el primer contado con la aceptación de la presente propuesta, y <em>(ii)</em> el segundo contado a la entrega de los proyectos de contrato para revisión del Cliente.</p>
+
+                <div class="disclaimer-box">
+                    <strong>Nota importante:</strong> La estructuración final de los instrumentos contractuales podrá variar en función de la información y documentación adicional que sea recibida durante el proceso de elaboración, sin que ello altere la esencia ni la finalidad de protección patrimonial que se persigue con cada una de las alternativas descritas en la presente propuesta.
+                </div>
+            </div>
+        </div>
+
+        <!-- VI. GASTOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">VI</div>
+                <div class="section-title">Gastos</div>
+            </div>
+            <div class="section-body">
+                <p>Todos los gastos en que incurra MO en desarrollo de los servicios profesionales objeto de la presente propuesta, incluyendo, sin limitarse a estos, pasajes aéreos, manutención, alojamiento, transporte, gastos notariales, obtención de copias documentales y gastos procesales (cuando a ello haya lugar), serán por cuenta y cargo exclusivamente del Cliente y serán facturados y reembolsados. Sin embargo, en los casos en que MO lo considere conveniente, bien por el monto del gasto o por cualquier otra circunstancia justificada, se podrá manejar bajo la modalidad de anticipos.</p>
+            </div>
+        </div>
+
+        <!-- VII. IMPUESTOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">VII</div>
+                <div class="section-title">Impuestos</div>
+            </div>
+            <div class="section-body">
+                <p>El ofrecimiento económico de la presente propuesta comprende todos los impuestos que son de cargo exclusivo de MO. Por consiguiente, los términos económicos de esta oferta no incluyen los impuestos que por expresa disposición legal puedan corresponder a los Clientes.</p>
+                <p>Por ello, ninguno de los montos señalados en esta propuesta por concepto de honorarios profesionales incluye el impuesto sobre las ventas (IVA). En consecuencia, es necesario agregar en cada caso el monto correspondiente a este tributo a la tarifa que se encuentre vigente en el momento de expedición de las facturas, que en la actualidad es de diecinueve por ciento (19%).</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="intro">
+            Tendremos el mayor gusto en aclarar cualquier duda que se pueda presentar o en contestar cualquier pregunta que pueda surgir en relación con la presente oferta. Agradecemos su consideración y esperamos trabajar con usted muy pronto.
+        </p>
+
+        <p class="greeting">Muy atentamente,</p>
+        <p class="greeting" style="margin-top: 8px; font-weight: 700; color: var(--navy);">Marín Ortega Consultores Jurídicos S.A.S.</p>
+
+        <div class="signature-section">
+            <div class="signature-block">
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Nicolás Marín Muñoz</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Germán Andrés Ortega Ochoa</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <span>Calle 98 #22-64, Oficina 512 — Bogotá D.C.</span>
+            <a href="https://marinortega.com">marinortega.com</a>
+        </div>
+    </div>
+
+</body>
+</html>
